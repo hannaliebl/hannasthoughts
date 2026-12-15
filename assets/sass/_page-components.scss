@@ -52,7 +52,11 @@ ul.structure-list {
     font-weight: 400;
   }
   .inline-list {
-    padding-right: 20px;
+    padding-right: 16px;
+    white-space: nowrap;
+    &:last-child {
+      padding-right: 0;
+    }
   }
 }
 

@@ -3,3 +3,4 @@ node_modules
 /public
 /resources
 /content/posts/_drafts
+.hugo_build.lock

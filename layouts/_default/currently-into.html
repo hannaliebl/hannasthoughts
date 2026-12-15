@@ -1,0 +1,46 @@
+{{ partial "head.html" . }}
+{{ partial "nav.html" . }}
+{{ $icons := dict "tv" "fa-television" "movie" "fa-film" "djset" "fa-headphones" "album" "fa-music" "podcast" "fa-microphone" "book" "fa-book" "game" "fa-gamepad" }}
+{{ $labels := dict "tv" "TV Show" "movie" "Movie" "djset" "DJ Set" "album" "Album" "podcast" "Podcast" "book" "Book" "game" "Video Game" }}
+<div class="container page-body">
+  <div class="row">
+    <div class="col-12">
+      <h1>{{ .Title }}</h1>
+      {{ .Content }}
+      {{ range .Params.seasons }}
+      <section class="season">
+        <h2 class="season-name">{{ .name }}</h2>
+        <ul class="structure-list into-list">
+          {{ range .items }}
+          {{ $icon := index $icons .type | default "fa-star" }}
+          {{ $label := index $labels .type | default .type }}
+          <li class="into-item">
+            <div class="into-thumb">
+              {{ with .image }}
+                {{ with $.Resources.GetMatch . }}
+                  {{ $thumb := .Fill "160x160 Center q85" }}
+                  <img src="{{ $thumb.RelPermalink }}" alt="" width="80" height="80" loading="lazy">
+                {{ else }}
+                  <img src="{{ . }}" alt="" width="80" height="80" loading="lazy">
+                {{ end }}
+              {{ else }}
+                <i class="fa {{ $icon }}" aria-hidden="true"></i>
+              {{ end }}
+            </div>
+            <div class="into-details">
+              <div class="into-type"><i class="fa {{ $icon }}" aria-hidden="true"></i> {{ $label }}</div>
+              <div class="into-title">
+                {{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}
+              </div>
+              {{ with .by }}<div class="into-by">{{ . }}</div>{{ end }}
+              {{ with .note }}<div class="into-note">{{ . | markdownify }}</div>{{ end }}
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ partial "footer.html" . }}
