@@ -135,7 +135,9 @@ th {
 
 .recent-posts-date {
   display: block;
-  width: 13rem;
+  // fixed column so a long title wraps under itself, not under the date
+  flex-shrink: 0;
+  width: 11rem;
   font-size: 1.8rem;
   font-style: italic;
   font-weight: 300;

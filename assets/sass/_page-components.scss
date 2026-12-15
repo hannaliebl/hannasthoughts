@@ -17,8 +17,12 @@
     li {
       float: left;
       display: block;
-      padding: 10px 30px 10px 0;
+      // tighter on small screens so all four links fit on one line
+      padding: 10px 16px 10px 0;
       margin: 0;
+      &:last-child {
+        padding-right: 0;
+      }
     }
   }
   a {
@@ -69,6 +73,10 @@ ul.structure-list {
 @media (min-width: 768px) {
   .top-level-navigation a {
     font-size: 1.8rem;
+  }
+  .top-level-navigation ul li,
+  .top-level-navigation ul li:last-child {
+    padding-right: 30px;
   }
   .page-intro {
     padding: 50px;
