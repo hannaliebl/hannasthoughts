@@ -26,6 +26,6 @@ name = "Winter 2026-2027"
   by = "Netflix"
 +++
 
-What I'm watching, playing, reading, and listening to lately, by season.
+What I'm watching, listening to, reading, and playing lately, by season.
 
-Started Winter 2026-2027.
+Started Winter 2026-2027. For more of what I've enjoyed over the years, check out my [yearly favorites](../categories/yearly-favorites/) posts.
